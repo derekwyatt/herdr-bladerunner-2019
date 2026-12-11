@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <defs>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1322"/><stop offset="1" stop-color="#04050a"/></linearGradient>
+  </defs>
+  <rect width="320" height="200" rx="10" fill="url(#h)"/>
+  <!-- plate and neon header -->
+  <rect x="6" y="6" width="16" height="26" rx="2" fill="#121826"/>
+  <text x="14" y="13" font-family="monospace" font-size="4" fill="#ff2e88" text-anchor="middle">LAPD</text>
+  <circle cx="14" cy="26" r="2.5" fill="#3ee8ff"/>
+  <rect x="26" y="6" width="288" height="26" rx="2" fill="#05080f" stroke="#22304a"/>
+  <rect x="30" y="9" width="262" height="2" rx="1" fill="#ff2e88"/><rect x="296" y="9" width="14" height="2" rx="1" fill="#ff9e4a"/>
+  <rect x="30" y="14" width="70" height="6" fill="#ff2e88"/>
+  <rect x="268" y="14" width="40" height="7" fill="none" stroke="#3ee8ff" stroke-width="0.6"/>
+  <ellipse cx="300" cy="17.5" rx="5" ry="2.2" fill="none" stroke="#ff2e88" stroke-width="0.8"/><circle cx="300" cy="17.5" r="1" fill="#ff2e88"/>
+  <rect x="30" y="24" width="40" height="5" fill="#3ee8ff"/>
+  <rect x="74" y="24" width="22" height="5" fill="none" stroke="#1b4a5a"/>
+  <rect x="100" y="24" width="22" height="5" fill="none" stroke="#1b4a5a"/>
+  <!-- esper key column with rain -->
+  <rect x="6" y="38" width="16" height="132" rx="2" fill="#121826"/>
+  <g fill="#3ee8ff"><rect x="9" y="42" width="10" height="9"/><rect x="9" y="54" width="10" height="9"/></g>
+  <g fill="#0b2a36"><rect x="9" y="66" width="10" height="9"/><rect x="9" y="80" width="10" height="9"/><rect x="9" y="92" width="10" height="9"/></g>
+  <rect x="9" y="106" width="10" height="52" fill="#070b14" stroke="#22304a" stroke-width="0.5"/>
+  <g stroke="#4f7fa8" stroke-width="0.7"><line x1="11" y1="110" x2="11" y2="114"/><line x1="14" y1="122" x2="14" y2="126"/><line x1="17" y1="114" x2="17" y2="118"/><line x1="11" y1="134" x2="11" y2="138"/><line x1="17" y1="142" x2="17" y2="146"/><line x1="14" y1="148" x2="14" y2="152"/></g>
+  <!-- sidebar: orange districts, cyan registry -->
+  <rect x="26" y="38" width="70" height="70" rx="2" fill="#0c0704" stroke="#22304a"/>
+  <rect x="30" y="48" width="62" height="12" fill="none" stroke="#ffa64d" stroke-width="1.2"/>
+  <rect x="30" y="64" width="62" height="12" fill="none" stroke="#4a2c14"/>
+  <rect x="30" y="80" width="62" height="12" fill="none" stroke="#4a2c14"/>
+  <rect x="26" y="112" width="70" height="58" rx="2" fill="#05080f" stroke="#22304a"/>
+  <rect x="30" y="118" width="44" height="4" fill="#3ee8ff"/>
+  <rect x="30" y="128" width="58" height="4" fill="#ff6fb0"/><rect x="30" y="135" width="58" height="2" fill="#3ee8ff" opacity="0.5"/>
+  <rect x="30" y="144" width="58" height="4" fill="#ff6fb0"/>
+  <rect x="30" y="156" width="58" height="4" fill="#ff9e4a"/>
+  <!-- panes: focused one framed in neon pink -->
+  <rect x="100" y="38" width="104" height="132" rx="2" fill="#060912" stroke="#ff2e88" stroke-width="1.2"/>
+  <rect x="100" y="38" width="104" height="8" fill="#05080f"/><rect x="102" y="40" width="30" height="5" fill="#ff2e88"/>
+  <rect x="208" y="38" width="106" height="132" rx="2" fill="#060912" stroke="#22304a"/>
+  <rect x="208" y="38" width="106" height="8" fill="#05080f"/><rect x="211" y="40" width="26" height="4" fill="#2fb3cc"/>
+  <g fill="#3ee8ff" opacity="0.5"><rect x="106" y="52" width="60" height="2"/><rect x="106" y="58" width="80" height="2"/><rect x="106" y="64" width="44" height="2"/><rect x="214" y="52" width="70" height="2"/><rect x="214" y="58" width="50" height="2"/></g>
+  <!-- status bar with neon clock -->
+  <rect x="6" y="174" width="140" height="20" rx="2" fill="#05080f" stroke="#22304a"/>
+  <g fill="none" stroke="#3ee8ff" stroke-width="0.8"><rect x="40" y="180" width="6" height="8"/><rect x="48" y="180" width="6" height="8"/><rect x="66" y="180" width="6" height="8"/><rect x="74" y="180" width="6" height="8"/></g>
+  <g fill="none" stroke="#ff2e88" stroke-width="0.8"><rect x="112" y="180" width="6" height="8"/><rect x="120" y="180" width="6" height="8"/><rect x="130" y="180" width="6" height="8"/><rect x="138" y="180" width="4" height="8"/></g>
+  <rect x="150" y="174" width="164" height="20" rx="2" fill="#05080f" stroke="#22304a"/>
+  <rect x="156" y="182" width="90" height="4" fill="#1b4a5a"/><rect x="156" y="182" width="52" height="4" fill="#3ee8ff"/>
+</svg>
