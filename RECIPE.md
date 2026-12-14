@@ -151,8 +151,7 @@ chrome, popover and surface `#05080f`, hover `#0a1a24`, input `#1b4a5a`, selecte
   hidden; `active: "files"`) and `skillsgate-panel` (column → `skillsgate`); its floating block
   `alert` → `bladerunner-alert` (edge top, align center). Root floats: `focus-dim`, `space-swap`,
   `fullscreen`, `claude-restart` (`props.look: "bladerunner"`: pink on `#12030a`, edge `#c8306f`).
-- `usage-limits` props: `look: "bladerunner"`, `scale: 1.4`, `panelScale: 1.82`,
-  `hiddenWindows: ["claude:weekly_scoped:Fable"]`.
+- `usage-limits` props: `look: "bladerunner"`, `scale: 1.4`, `panelScale: 1.82`.
 - Options (root `options`): `markdown` (choice; its `set` shows one Markdown block and hides the
   other), `palette` (choice, read by `bladerunner-status`), `usage_limits` (switch; its `set` shows or
   hides `usage-limits`), `skillsgate` and `timeline` (switches read by `bladerunner-header`),
@@ -193,6 +192,14 @@ chrome, popover and surface `#05080f`, hover `#0a1a24`, input `#1b4a5a`, selecte
 
 ## Watch out
 
+- Questions (the `questions` mod, its own project: herdr-questions): the QUESTIONS key after the Timeline key
+  toggles its window (`mod.open {name: "questions"}`, also Ctrl+Shift+Q), lights while shared
+  `questions.shown` is true and shows the count from shared `questions.open`. A root float `questions`
+  with `props.host` draws nothing and keeps that count current while the window is closed. The window
+  takes this layout's look from the mod's own `LOOKS` table. The `questions` option (a switch) hides the
+  key and stops the host; the float names the mod, so switch it off, never remove it. It runs `sh` and
+  `python3`. Nothing is captured until the person presses Set up in the window, which adds a Stop hook
+  to Claude Code's `settings.json`; its auto-answer switch, off at first, makes one Haiku call per turn.
 - A floating block whose mod is missing shows an error box, so `claude-restart` is not optional as
   a mod. Switch it off with the `claude_restart` option instead.
 - A block whose mod is missing is fine only while it is hidden. That is why the two Markdown blocks
