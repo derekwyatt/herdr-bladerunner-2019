@@ -11,7 +11,7 @@
 // stacked (both in the left column, the default) or split (agents in a column on the right).
 
 import { View, div, svg } from "gpui-kit";
-import { h_flex, v_flex } from "gpui-base";
+import { h_flex, v_flex, ScrollHandle } from "gpui-base";
 import { spaces, panes, run, openOverlay, window, shared, setShared, layout, nextCommand, focused, layoutOptions } from "herdr";
 import { TabDrag } from "./tabdrag.js";
 
@@ -123,6 +123,7 @@ const toggleQuestions = () => run("mod.open", { name: "questions" });
 export default class BladeRunnerHeader extends View {
   init(_props, cx) {
     this.tabdrag = new TabDrag(8); // dragging tabs to reorder them (tabdrag.js)
+    this.scroll = ScrollHandle.new(); // keeps the shown tab in view as you cycle (as the shipped `tabs` does)
     this.panels = JSON.parse(localStorage.getItem("panels") ?? "{}");
     // The width each space keeps for each side panel: { space: { panel: px } }.
     try { this.sizes = JSON.parse(localStorage.getItem("panel-sizes") ?? "{}"); } catch { this.sizes = {}; }
@@ -199,6 +200,13 @@ export default class BladeRunnerHeader extends View {
   render() {
     const space = spaces().find((p) => p.active);
     const shown = this.tabdrag.arrange(space?.tabs ?? []);
+    // Scroll the row so the shown tab stays in view when it changes (tab.next/prev, a click, a move).
+    const active = shown.findIndex((c) => c.active);
+    if (shown[active]?.id !== this.selected || active !== this.selectedIndex) {
+      this.selected = shown[active]?.id; this.selectedIndex = active;
+      if (active >= 0) this.scroll.scroll_to_item(active);
+    }
+    const reveal = (_size, cx) => { if (active >= 0) { this.scroll.scroll_to_item(active); cx.notify(); } };
     const w = window();
     const mac = w?.platform === "macos";
     const ps = panes();
@@ -211,6 +219,8 @@ export default class BladeRunnerHeader extends View {
       const ink = blocked ? C.red : on ? C.ink : C.dim;
       const label = `${i < 9 ? (mac ? `⌘${i + 1}` : two(i + 1)) : two(i + 1)} ${(c.zoomed ? `${name} (zoom)` : name).toUpperCase()}`;
       return h_flex().id(`tab-${c.id}`).h(26).px(12).gap(10).flex_none().items_center().border(1)
+        // A rename or status mark on this or an earlier tab can push the shown one out.
+        .when(i <= active, (el) => el.on_size_change(reveal))
         .border_color(blocked ? C.red : c.active ? C.amber : C.faint).bg(blocked ? C.redBg : on ? C.amber : C.screen)
         .text_color(ink).text_size(14).cursor_pointer().hover((s) => s.border_color(blocked ? C.red : C.amber))
         .when(blocked, (el) => el.loop("opacity", pulse(c.id)))
@@ -269,7 +279,8 @@ export default class BladeRunnerHeader extends View {
         // stacked in the left column, at the far right when split into their own column.
         .when(mode === "stacked", (el) => el.child(side("lapd", "◧ UNITS")))
         // Tabs, the + key and the dashed rule share one scrolling row: the rule takes what the tabs leave.
-        .child(h_flex().id("tab-scroll").flex_1().min_w(0).items_center().gap(8).overflow_x_scrollbar()
+        .child(h_flex().id("tab-scroll").flex_1().min_w(0).items_center().gap(8).overflow_x_scrollbar().track_scroll(this.scroll)
+            .on_size_change(reveal)
           // A press on a tab starts a drag; moves and the release are followed window-wide (tabdrag.js).
           .on_window_mouse_move((e, cx) => this.tabdrag.move(e, cx))
           .on_window_mouse_up("left", (_e, cx) => this.tabdrag.release(cx))
